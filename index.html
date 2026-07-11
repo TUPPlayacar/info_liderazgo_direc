@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liderazgo Directivo en la Gestión Escolar</title>
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --azul-oscuro: #1e3a8a;
+            --azul-claro: #0284c7;
+            --verde-exito: #16a34a;
+            --amarillo-alerta: #d97706;
+            --rojo-peligro: #dc2626;
+            --gris-fondo: #f8fafc;
+            --gris-borde: #e2e8f0;
+            --texto-principal: #1e293b;
+            
+            /* Colores específicos de las imágenes de referencia */
+            --bg-cards-manes: #e1e7dc;
+            --top-proactiva: #1f3e94;
+            --top-reactiva: #d4a343;
+            --top-pasiva: #a4432d;
+            --bg-mentor: #e9b959;
+            --bg-frase: #fff7eb;
+            --border-frase: #d97706;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-fondo);
+            color: var(--texto-principal);
+            line-height: 1.6;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- ENCABEZADO FLOTANTE (STICKY) --- */
+        .encabezado {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-image: linear-gradient(rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.9)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .encabezado h1 {
+            font-size: 2rem;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .encabezado p {
+            font-size: 1.1rem;
+            margin: 0 0 15px 0;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .btn-descarga {
+            display: inline-block;
+            background-color: var(--azul-claro);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s, transform 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-descarga:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        /* --- BIENVENIDA MENTOR (MEJORADO SEGÚN FIGURA 4) --- */
+        .nota-mentor-container {
+            background-color: var(--bg-mentor);
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 16px;
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .nota-mentor-title {
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #4a3718;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nota-mentor-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #2c1f08;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* --- TITULOS DE SECCION --- */
+        .titulo-seccion {
+            font-size: 2rem;
+            color: var(--azul-oscuro);
+            border-bottom: 3px solid var(--azul-claro);
+            padding-bottom: 8px;
+            margin-top: 50px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-seccion {
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* --- SECCION INTERACTIVA TIPO GENIALLY --- */
+        .mapa-interactivo {
+            position: relative;
+            background-color: #1e293b;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .contenedor-botones {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .elemento-genially {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 200px;
+        }
+
+        .btn-pulsante {
+            width: 50px;
+            height: 50px;
+            background-color: var(--azul-claro);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7);
+            animation: pulso 1.6s infinite;
+        }
+
+        @keyframes pulso {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(2, 132, 199, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(2, 132, 199, 0);
+            }
+        }
+
+        /* --- MESA DE TRABAJO (PILAS DE TARJETAS TIPO COLLAGE) --- */
+        .photo-board-scattered {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            justify-items: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .pin-card {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border: 1px solid var(--gris-borde);
+            border-radius: 4px;
+            position: relative;
+            width: 240px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        .pin-card:hover {
+            transform: translateY(-8px) rotate(1deg) scale(1.03);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.12);
+            z-index: 10;
+        }
+
+        .pin {
+            width: 14px;
+            height: 14px;
+            background-color: var(--rojo-peligro);
+            border-radius: 50%;
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 2px;
+            background: #e2e8f0;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            background-color: var(--azul-claro);
+            border: none;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            z-index: 3;
+            animation: pulsoMini 1.6s infinite;
+        }
+
+        @keyframes pulsoMini {
+            0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+        }
+
+        .card-caption {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 15px;
+            color: var(--azul-oscuro);
+            font-size: 1rem;
+        }
+
+        /* --- TARJETAS (CARDS) CON SOMBRA Y ZOOM --- */
+        .malla-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-director {
+            background-color: #ffffff;
+            padding: 25px 20px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tarjeta-director:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .t-democrata { border-left: 6px solid var(--verde-exito); }
+        .t-autocrata { border-left: 6px solid var(--rojo-peligro); }
+        .t-paternal { border-left: 6px solid var(--azul-claro); }
+        .t-burocrata { border-left: 6px solid #64748b; }
+        .t-despreocupado { border-left: 6px solid #7c3aed; }
+
+        .tarjeta-director h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        /* --- RECOMENDACIONES CLAVE CON ACORDEONES --- */
+        .header-recomendaciones {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 50px;
+            margin-bottom: 5px;
+        }
+
+        .header-recomendaciones h2 {
+            font-size: 2rem;
+            color: #0f2d59;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .linea-decorativa {
+            width: 80px;
+            height: 4px;
+            background-color: #e5981a;
+            margin-bottom: 30px;
+            border-radius: 2px;
+        }
+
+        .contenedor-acordeones {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .acordeon-item {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .acordeon-item:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .acordeon-header {
+            width: 100%;
+            padding: 22px 28px;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+            outline: none;
+        }
+
+        .acordeon-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .acordeon-title-wrapper span {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #12335c;
+        }
+
+        .acordeon-icon-main {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .acordeon-arrow {
+            color: #e5981a;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .acordeon-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #fafbfc;
+        }
+
+        .acordeon-content p {
+            padding: 0 28px 22px 68px;
+            margin: 0;
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        .acordeon-item.activo .acordeon-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* --- FRASE MOTIVACIONAL --- */
+        .bloque-frase-anexa {
+            background-color: var(--bg-frase);
+            border-left: 5px solid var(--border-frase);
+            padding: 30px 40px;
+            margin: 50px 0;
+            border-radius: 4px 16px 16px 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .comillas-icono {
+            color: var(--border-frase);
+            font-size: 2.2rem;
+            font-family: 'Georgia', serif;
+            line-height: 1;
+            font-weight: bold;
+            margin-top: -5px;
+        }
+
+        .bloque-frase-anexa p {
+            font-size: 1.35rem;
+            font-style: italic;
+            margin: 0;
+            color: #1a2e40;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* --- CONFIGURACIÓN DE MODALES ESTILO MANES --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- ESTRUCTURA DE GIRO 3D (NUEVO) --- */
+        .modal-card-container {
+            width: 90%;
+            max-width: 420px;
+            min-height: 380px;
+            perspective: 1000px;
+        }
+
+        .modal-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            text-align: left;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .modal-card-container.girado .modal-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .modal-content-manes {
+            background-color: var(--bg-cards-manes);
+            color: #333333;
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            position: absolute;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+            animation: entradaModal 0.3s ease-out;
+            box-sizing: border-box;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Reverso del Modal */
+        .modal-content-manes.modal-back {
+            transform: rotateY(180deg);
+            background-color: #ffffff;
+        }
+
+        .modal-content-manes.border-proactiva { border-top: 14px solid var(--top-proactiva); }
+        .modal-content-manes.border-reactiva { border-top: 14px solid var(--top-reactiva); }
+        .modal-content-manes.border-pasiva { border-top: 14px solid var(--top-pasiva); }
+
+        .modal-body-manes {
+            padding: 30px 30px 15px 30px;
+            flex-grow: 1;
+        }
+
+        .modal-icon-manes {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            line-height: 1;
+            font-weight: bold;
+        }
+        .modal-icon-manes.color-proactiva { color: var(--top-proactiva); }
+        .modal-icon-manes.color-reactiva { color: var(--top-reactiva); }
+        .modal-icon-manes.color-pasiva { color: var(--top-pasiva); }
+
+        .modal-body-manes h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.7rem;
+            margin: 0 0 15px 0;
+            font-weight: bold;
+        }
+        .modal-body-manes h3.color-proactiva { color: var(--top-proactiva); }
+        .modal-body-manes h3.color-reactiva { color: var(--top-reactiva); }
+        .modal-body-manes h3.color-pasiva { color: var(--top-pasiva); }
+
+        .modal-body-manes p {
+            font-size: 1.05rem;
+            color: #3d443a;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .modal-footer-manes {
+            padding: 0 30px 30px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-manes {
+            display: inline-block;
+            padding: 8px 18px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .badge-manes.bg-proactiva { background-color: var(--top-proactiva); }
+        .badge-manes.bg-reactiva { background-color: var(--top-reactiva); }
+        .badge-manes.bg-pasiva { background-color: var(--top-pasiva); }
+
+        /* Botón de Giro Inferior Derecho (NUEVO) */
+        .btn-girar-manes {
+            width: 38px;
+            height: 38px;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.2s, transform 0.2s;
+            outline: none;
+        }
+
+        .btn-girar-manes:hover {
+            background-color: #1a1a1a;
+            transform: scale(1.05);
+        }
+
+        /* Estilo base para los otros modales de lineamientos */
+        .modal-contenido {
+            background-color: #ffffff;
+            color: var(--texto-principal);
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: entradaModal 0.3s ease-out;
+        }
+
+        @keyframes entradaModal {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #64748b;
+            z-index: 10;
+        }
+
+        .cerrar-modal:hover {
+            color: #0f172a;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        .pie-pagina-anexa {
+            background-color: #11253e;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: none;
+        }
+
+        .pie-pagina-anexa h2 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            color: #f2bc3f;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .pie-pagina-anexa p.sub-p {
+            margin: 0 0 15px 0;
+            font-size: 1.2rem;
+            color: #ffffff;
+            opacity: 0.95;
+        }
+
+        .pie-pagina-anexa .divider {
+            width: 60px;
+            height: 3px;
+            background-color: #e5981a;
+            margin: 0 auto 20px auto;
+        }
+
+        .pie-pagina-anexa p.derechos {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #a3b3c2;
+        }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 768px) {
+            .encabezado h1 { font-size: 1.6rem; }
+            .encabezado p { font-size: 0.95rem; }
+            .contenedor-botones { gap: 30px; }
+            .photo-board-scattered { grid-template-columns: 1fr; }
+            .acordeon-header { padding: 18px 20px; }
+            .acordeon-content p { padding: 0 20px 18px 55px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO STICKY FLOTANTE -->
+    <header class="encabezado">
+        <h1>🏆 Liderazgo Directivo en la Gestión Escolar</h1>
+        <p>Una guía práctica y cercana para directivos de nuevo ingreso</p>
+        <a href="Infografia_Liderazgo.pdf" download="Infografia_Liderazgo.pdf" target="_blank" class="btn-descarga">📥 Convertir a PDF</a>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- BIENVENIDA MENTOR -->
+        <div class="nota-mentor-container">
+            <div class="nota-mentor-title">✐ Estimado(a) colega directivo(a):</div>
+            <p class="nota-mentor-text">¡Bienvenido(a) a este gran viaje! Asumir la dirección de un plantel es un reto transformador. En este camino, no estás solo. Permíteme compartirte, como tu mentor, tres pilares teóricos esenciales que te servirán de brújula para orientar tus decisiones cotidianas, perfilar tu liderazgo y construir la escuela que tu comunidad merece.</p>
+        </div>
+
+        <!-- SECCIÓN 1: DECISIONES (TIPO GENIALLY) -->
+        <section class="mapa-interactivo">
+            <h2 style="margin:0 0 10px 0; text-transform:uppercase;">El Enfoque de la Toma de Decisiones (Manes)</h2>
+            <p style="opacity: 0.8; margin-bottom: 20px;">Tu actitud ante el entorno escolar determinará el rumbo del plantel. Haz clic en cada botón para explorar los tipos de decisiones:</p>
+            
+            <div class="contenedor-botones">
+                <div class="elemento-genially">
+                    <button class="btn-pulsante" onclick="abrirModal('mod-proactiva')">+</button>
+                    <span>💡 Decisiones Proactivas</span>
+                </div>
+                <div class="elemento-genially">
+                    <button class="btn-pulsante" onclick="abrirModal('mod-reactiva')">+</button>
+                    <span>⚡ Decisiones Reactivas</span>
+                </div>
+                <div class="elemento-genially">
+                    <button class="btn-pulsante" onclick="abrirModal('mod-pasiva')">+</button>
+                    <span>🛑 Decisiones Pasivas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: OCHO LINEAMIENTOS -->
+        <section class="collage-section">
+            <div class="section-title-container">
+                <h2 class="titulo-seccion">Ocho brújulas para tu liderazgo diario (Fullan y Hargreaves)</h2>
+                <p class="subtitulo-seccion">Mesa de trabajo interactiva: pulsa el botón "+" en cada tarjeta para inspeccionar los objetivos y directrices de cada etapa</p>
+            </div>
+
+            <div class="photo-board-scattered">
+                
+                <!-- Tarjeta 1 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin1')">+</button>
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=600" alt="Cultura escolar">
+                    </div>
+                    <div class="card-caption">1. Comprender la cultura</div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin2')">+</button>
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=600" alt="Docentes">
+                    </div>
+                    <div class="card-caption">2. Valorar a tus docentes</div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin3')">+</button>
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600" alt="Criterio amplio">
+                    </div>
+                    <div class="card-caption">3. Ser amplio al valorar</div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin4')">+</button>
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=600" alt="Comunicar">
+                    </div>
+                    <div class="card-caption">4. Comunicar lo que valoras</div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin5')">+</button>
+                        <img src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?q=80&w=600" alt="Colaboración">
+                    </div>
+                    <div class="card-caption">5. Promover colaboración</div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin6')">+</button>
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=600" alt="Alternativas">
+                    </div>
+                    <div class="card-caption">6. Proponer alternativas</div>
+                </div>
+
+                <!-- Tarjeta 7 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin7')">+</button>
+                        <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?q=80&w=600" alt="Administración">
+                    </div>
+                    <div class="card-caption">7. Facilitación burocrática</div>
+                </div>
+
+                <!-- Tarjeta 8 -->
+                <div class="pin-card" tabindex="0">
+                    <div class="pin"></div>
+                    <div class="image-wrapper">
+                        <button class="info-btn" onclick="abrirModal('mod-lin8')">+</button>
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=600" alt="Entorno externo">
+                    </div>
+                    <div class="card-caption">8. Conexión externa</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: TIPOS DE DIRECTOR -->
+        <section>
+            <h2 class="titulo-seccion">¿Qué tipo de director quieres ser?</h2>
+            <p class="subtitulo-seccion">Analiza el espejo del liderazgo y los diferentes perfiles identificados en los centros escolares y reflexiona sobre tu práctica:</p>
+            
+            <div class="malla-tarjetas">
+                <div class="tarjeta-director t-democrata">
+                    <h3>🤝 Director Demócrata</h3>
+                    <p style="font-size: 0.95rem; color: #475569;">El perfil ideal. Fomenta activamente la participación del grupo en la toma de decisiones y aprovecha de manera colaborativa las opiniones de todos para guiar al plantel.</p>
+                </div>
+                <div class="tarjeta-director t-autocrata">
+                    <h3>🧑🏼‍⚖️Director Autocrático</h3>
+                    <p style="font-size: 0.95rem; color: #475569;">Se caracteriza por no considerar el punto de vista de sus colaboradores, ejerciendo una autoridad rígida basada en el poder jerárquico y no en la razón.</p>
+                </div>
+                <div class="tarjeta-director t-paternal">
+                    <h3>⚖️ Director Paternal</h3>
+                    <p style="font-size: 0.95rem; color: #475569;">Destaca por una atención excesiva centrada en proteger y guiar a sus subordinados, cayendo con frecuencia en un sentimentalismo que frena el desarrollo profesional.</p>
+                </div>
+                <div class="tarjeta-director t-burocrata">
+                    <h3>📋 Director Burócrata</h3>
+                    <p style="font-size: 0.95rem; color: #475569;">Limita la iniciativa valiéndose de la rutina y las normas formales. Se preocupa más por conservar su empleo y evitar riesgos que por generar logros educativos reales.</p>
+                </div>
+                <div class="tarjeta-director t-despreocupado">
+                    <h3>⚠️ Director Despreocupado</h3>
+                    <p style="font-size: 0.95rem; color: #475569;">Presenta una marcada ausencia de liderazgo y dirección, implementando una política de desatención extrema cercana a la anarquía institucional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: RECOMENDACIONES CLAVE -->
+        <section>
+            <div class="header-recomendaciones">
+                <span style="font-size: 2.2rem;">💡</span>
+                <h2>Recomendaciones Clave para tu Gestión</h2>
+            </div>
+            <div class="linea-decorativa"></div>
+
+            <div class="contenedor-acordeones">
+                <!-- Acordeón 1 -->
+                <div class="acordeon-item">
+                    <button class="acordeon-header" onclick="toggleAcordeon(this)">
+                        <div class="acordeon-title-wrapper">
+                            <span class="acordeon-icon-main" style="color: #d97706;">↗</span>
+                            <span>Migra hacia la proactividad</span>
+                        </div>
+                        <span class="acordeon-arrow">∨</span>
+                    </button>
+                    <div class="acordeon-content">
+                        <p>Diseña un plan de prevención de riesgos institucionales basado en las inquietudes y sugerencias del colegiado.</p>
+                    </div>
+                </div>
+
+                <!-- Acordeón 2 -->
+                <div class="acordeon-item">
+                    <button class="acordeon-header" onclick="toggleAcordeon(this)">
+                        <div class="acordeon-title-wrapper">
+                            <span class="acordeon-icon-main" style="color: #16a34a;">👂</span>
+                            <span>Institucionaliza la escucha</span>
+                        </div>
+                        <span class="acordeon-arrow">∨</span>
+                    </button>
+                    <div class="acordeon-content">
+                        <p>Organiza círculos de diálogo o consejos técnicos donde se priorice el consenso y la construcción conjunta antes que la imposición de directrices.</p>
+                    </div>
+                </div>
+
+                <!-- Acordeón 3 -->
+                <div class="acordeon-item">
+                    <button class="acordeon-header" onclick="toggleAcordeon(this)">
+                        <div class="acordeon-title-wrapper">
+                            <span class="acordeon-icon-main" style="color: #7c3aed;">↔</span>
+                            <span>Reduce la distancia administrativa</span>
+                        </div>
+                        <span class="acordeon-arrow">∨</span>
+                    </button>
+                    <div class="acordeon-content">
+                        <p>Camina los pasillos, visita de manera constructiva los espacios comunes y felicita formal y públicamente las buenas prácticas pedagógicas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRASE MOTIVACIONAL -->
+        <section class="bloque-frase-anexa">
+            <div class="comillas-icono">“</div>
+            <p>“Construye la escuela que tu comunidad merece. El liderazgo no es un cargo, es una relación de confianza y crecimiento mutuo.”</p>
+        </section>
+
+    </main>
+
+    <!-- MODALES DE SECCIÓN 1 (ADECUADOS CON SISTEMA CARD-FLIP DE GIRO) -->
+    <!-- Proactiva -->
+    <div id="mod-proactiva" class="modal">
+        <div class="modal-card-container" id="container-proactiva">
+            <div class="modal-card-inner">
+                <!-- Lado Frontal -->
+                <div class="modal-content-manes border-proactiva modal-front">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-proactiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes color-proactiva">💡</div>
+                        <h3 class="color-proactiva">Proactivas</h3>
+                        <p>Se toman anticipándose a los cambios, antes de que el problema te alcance. Es la postura de quien lee el contexto y actúa con visión de futuro.</p>
+                    </div>
+                    <div class="modal-footer-manes">
+                        <span class="badge-manes bg-proactiva">Anticipan</span>
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-proactiva')">🔄</button>
+                    </div>
+                </div>
+                <!-- Lado Reverso -->
+                <div class="modal-content-manes border-proactiva modal-back">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-proactiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes">🚀</div>
+                        <h3 style="color: #12335c; font-size: 1.3rem;">💡 Recomendación para decisiones PROACTIVAS</h3>
+                        <p style="color: #475569; margin-top: 10px;">Diseña un plan de prevención de riesgos institucionales basado en las inquietudes y sugerencias del colegiado. La anticipación es tu mejor aliada.</p>
+                    </div>
+                    <div class="modal-footer-manes" style="justify-content: flex-end;">
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-proactiva')">🔄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reactiva -->
+    <div id="mod-reactiva" class="modal">
+        <div class="modal-card-container" id="container-reactiva">
+            <div class="modal-card-inner">
+                <!-- Lado Frontal -->
+                <div class="modal-content-manes border-reactiva modal-front">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-reactiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes color-reactiva">⚡</div>
+                        <h3 class="color-reactiva">Reactivas</h3>
+                        <p>Se toman respondiendo al cambio una vez que ya ocurrió. No son malas por naturaleza, pero dependen de que el problema llegue primero.</p>
+                    </div>
+                    <div class="modal-footer-manes">
+                        <span class="badge-manes bg-reactiva">Responden</span>
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-reactiva')">🔄</button>
+                    </div>
+                </div>
+                <!-- Lado Reverso -->
+                <div class="modal-content-manes border-reactiva modal-back">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-reactiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes">⚡</div>
+                        <h3 style="color: #12335c; font-size: 1.3rem;">💡 Recomendación para decisiones REACTIVAS</h3>
+                        <p style="color: #475569; margin-top: 10px;">Aunque actúes sobre la marcha, documenta cada intervención para convertir la experiencia en aprendizaje y mejorar futuras respuestas.</p>
+                    </div>
+                    <div class="modal-footer-manes" style="justify-content: flex-end;">
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-reactiva')">🔄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pasiva -->
+    <div id="mod-pasiva" class="modal">
+        <div class="modal-card-container" id="container-pasiva">
+            <div class="modal-card-inner">
+                <!-- Lado Frontal -->
+                <div class="modal-content-manes border-pasiva modal-front">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-pasiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes color-pasiva">🛑</div>
+                        <h3 class="color-pasiva">Pasivas</h3>
+                        <p>Niegan el cambio, o simplemente no se toman. Es la decisión más costosa a mediano plazo, porque el problema no desaparece: solo se aplaza.</p>
+                    </div>
+                    <div class="modal-footer-manes">
+                        <span class="badge-manes bg-pasiva">Evitan</span>
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-pasiva')">🔄</button>
+                    </div>
+                </div>
+                <!-- Lado Reverso -->
+                <div class="modal-content-manes border-pasiva modal-back">
+                    <span class="cerrar-modal" onclick="cerrarModal('mod-pasiva')">&times;</span>
+                    <div class="modal-body-manes">
+                        <div class="modal-icon-manes">🚫</div>
+                        <h3 style="color: #12335c; font-size: 1.3rem;">💡 Recomendación para decisiones PASIVAS</h3>
+                        <p style="color: #475569; margin-top: 10px;">Evita caer en la pasividad. Asume la responsabilidad con pequeñas acciones diarias que marquen la diferencia y motiven a tu equipo.</p>
+                    </div>
+                    <div class="modal-footer-manes" style="justify-content: flex-end;">
+                        <button class="btn-girar-manes" onclick="girarTarjeta('container-pasiva')">🔄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES DE SECCIÓN 2 (LINEAMIENTOS) -->
+    <div id="mod-lin1" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin1')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">1. Comprender la cultura escolar</h3>
+            <p>El director debe sumergirse y comprender los valores, traditions, supuestos, creencias y métodos propios que le dan identidad a la escuela a su cargo antes de proponer transformaciones estructurales.</p>
+        </div>
+    </div>
+    <div id="mod-lin2" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin2')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">2. Valorar a tus docentes</h3>
+            <p>Promover activamente su crecimiento profesional, incluirlos en las metas institucionales de manera cercana y valorar tanto sus habilidades técnicas como sus competencias humanas en el aula.</p>
+        </div>
+    </div>
+    <div id="mod-lin3" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin3')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">3. Ser amplio con lo que se valora</h3>
+            <p>Tener una visión extensa para poder reconocer de manera integral el valor de su personal, no limitándose únicamente a los resultados burocráticos o fríos indicadores administrativos.</p>
+        </div>
+    </div>
+    <div id="mod-lin4" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin4')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">4. Comunicar lo que se valora</h3>
+            <p>Expresar con total sinceridad lo que se aprecia y se espera de la institución mediante la actitud personal, la conducta diaria y el ejemplo propio frente a todo el equipo escolar.</p>
+        </div>
+    </div>
+    <div id="mod-lin5" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin5')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">5. Promover la colaboración, no el reclutamiento</h3>
+            <p>Compartir el liderazgo de forma auténtica, promover el trabajo en equipo real y establecer las condiciones propicias para delegar poder y responsabilidades de manera equitativa.</p>
+        </div>
+    </div>
+    <div id="mod-lin6" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin6')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">6. Proponer alternativas, no dar órdenes</h3>
+            <p>Respetar la libertad, criterio y autonomía didáctica del docente ofreciendo diversas opciones de solución y acompañamiento en lugar de mandatos estrictos y unidireccionales.</p>
+        </div>
+    </div>
+    <div id="mod-lin7" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin7')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">7. Utilizar los recursos burocráticos para facilitar</h3>
+            <p>Emplear las estructuras, lineamientos y recursos administrativos del sistema como un soporte y andamiaje activo para impulsar los intentos de mejora e innovación pedagógica en las aulas.</p>
+        </div>
+    </div>
+    <div id="mod-lin8" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('mod-lin8')">&times;</span>
+            <h3 style="color: var(--azul-oscuro); margin-top:0;">8. Conectarse con el medio externo</h3>
+            <p>Mantener a la escuela inmersa activamente en su entorno local y comunitario. Las alianzas y actividades fuera del plantel son esenciales para propiciar un aprendizaje permanente y contextualizado.</p>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina-anexa">
+        <h2>Ing. Héctor L. Pérez Ramírez</h2>
+        <p class="sub-p">Directivo · Gestión Escolar</p>
+        <div class="divider"></div>
+        <p class="derechos">© 2026 · Todos los derechos reservados</p>
+    </footer>
+
+    <!-- INTERACTIVIDAD CON JAVASCRIPT -->
+    <script>
+        // Control de modales modificado para flex
+        function abrirModal(idModal) {
+            document.getElementById(idModal).style.display = "flex";
+        }
+
+        function cerrarModal(idModal) {
+            document.getElementById(idModal).style.display = "none";
+            // Resetea el giro del contenedor interno al cerrar para que siempre abra al frente
+            const contenedorCard = document.getElementById(idModal).querySelector('.modal-card-container');
+            if (contenedorCard) {
+                contenedorCard.classList.remove('girado');
+            }
+        }
+
+        // Función interactiva para aplicar el efecto flip (NUEVO)
+        function girarTarjeta(idContenedor) {
+            const card = document.getElementById(idContenedor);
+            card.classList.toggle('girado');
+        }
+
+        // Cierre al pulsar fuera de las áreas activas
+        window.onclick = function(evento) {
+            if (evento.target.classList.contains('modal')) {
+                cerrarModal(evento.target.id);
+            }
+        }
+
+        // Animación fluida para los acordeones
+        function toggleAcordeon(boton) {
+            const item = boton.parentElement;
+            const content = boton.nextElementSibling;
+            
+            // Cerrar otros acordeones si están abiertos
+            const todosLosItems = document.querySelectorAll('.acordeon-item');
+            todosLosItems.forEach(i => {
+                if (i !== item && i.classList.contains('activo')) {
+                    i.classList.remove('activo');
+                    i.querySelector('.acordeon-content').style.maxHeight = null;
+                }
+            });
+
+            // Toggle del elemento seleccionado
+            if (item.classList.contains('activo')) {
+                item.classList.remove('activo');
+                content.style.maxHeight = null;
+            } else {
+                item.classList.add('activo');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+    </script>
+</body>
+</html>
